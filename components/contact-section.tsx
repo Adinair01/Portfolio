@@ -17,6 +17,8 @@ export default function ContactSection() {
     message: "",
   })
 
+  const [status, setStatus] = useState("")
+
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target
     setFormData((prev) => ({
@@ -30,7 +32,7 @@ export default function ContactSection() {
 
     // Validate form
     if (!name || !email || !message) {
-      alert("Please fill in all fields before sending.")
+      setStatus("Please fill in your name, email, and message first.")
       return
     }
 
@@ -42,7 +44,10 @@ export default function ContactSection() {
       url.searchParams.set("name", name)
       url.searchParams.set("email", email)
       url.searchParams.set("notes", message)
-      window.open(url.toString(), "_blank", "noopener,noreferrer")
+      setStatus("Opening Aditya's calendar to pick a time...")
+      const opened = window.open(url.toString(), "_blank")
+      // Popup blocked: fall back to opening in this tab
+      if (!opened) window.location.href = url.toString()
     } else {
       // Fallback until a booking link is configured
       const subject = `Portfolio Contact: Message from ${name}`
@@ -135,12 +140,17 @@ export default function ContactSection() {
               <Button
                 type="button"
                 onClick={handleSendEmail}
-                className="w-full bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600"
+                className="w-full h-auto py-3 flex-col gap-1 whitespace-normal bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600"
               >
-                <Send className="w-4 h-4 mr-2" />
-                Send Message
-                <span className="ml-2 text-xs font-normal opacity-80">(this will schedule a meeting with Aditya Nair)</span>
+                <span className="flex items-center">
+                  <Send className="w-4 h-4 mr-2" />
+                  Send Message
+                </span>
+                <span className="text-xs font-normal opacity-80 text-center">
+                  (this will schedule a meeting with Aditya Nair)
+                </span>
               </Button>
+              {status && <p className="text-center text-sm text-cyan-300">{status}</p>}
             </form>
           </CardContent>
         </Card>
