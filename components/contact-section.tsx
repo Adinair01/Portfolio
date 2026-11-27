@@ -34,26 +34,21 @@ export default function ContactSection() {
       return
     }
 
-    // Create email content
-    const subject = `Portfolio Contact: Message from ${name}`
-    const body = `Hi Aditya,
+    const bookingUrl = process.env.NEXT_PUBLIC_BOOKING_URL
 
-I'm reaching out through your portfolio website.
-
-Name: ${name}
-Email: ${email}
-
-Message:
-${message}
-
-Best regards,
-${name}`
-
-    // Create mailto link
-    const mailtoLink = `mailto:adityanair5002@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
-
-    // Open email client
-    window.location.href = mailtoLink
+    if (bookingUrl) {
+      // Cal.com and Calendly both accept name and email query params; notes carries the message
+      const url = new URL(bookingUrl)
+      url.searchParams.set("name", name)
+      url.searchParams.set("email", email)
+      url.searchParams.set("notes", message)
+      window.open(url.toString(), "_blank", "noopener,noreferrer")
+    } else {
+      // Fallback until a booking link is configured
+      const subject = `Portfolio Contact: Message from ${name}`
+      const body = `Hi Aditya,\n\nName: ${name}\nEmail: ${email}\n\nMessage:\n${message}\n\nBest regards,\n${name}`
+      window.location.href = `mailto:adityanair5002@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`
+    }
 
     // Clear form after sending
     setFormData({
@@ -144,6 +139,7 @@ ${name}`
               >
                 <Send className="w-4 h-4 mr-2" />
                 Send Message
+                <span className="ml-2 text-xs font-normal opacity-80">(this will schedule a meeting with Aditya Nair)</span>
               </Button>
             </form>
           </CardContent>
