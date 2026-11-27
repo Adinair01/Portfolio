@@ -1,6 +1,6 @@
 "use client"
 import { motion, useScroll, useTransform } from "framer-motion"
-import { Github, Mail, MapPin, GraduationCap } from "lucide-react"
+import { Github, Mail, MapPin, GraduationCap, FileText } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Badge } from "@/components/ui/badge"
 import { useState } from "react"
@@ -107,14 +107,14 @@ export default function Portfolio() {
             >
               <Badge
                 variant="secondary"
-                className="text-sm sm:text-lg py-2 px-3 sm:px-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30 glow-text-subtle"
+                className="text-sm sm:text-lg py-2 px-3 sm:px-4 bg-cyan-500/20 text-cyan-300 border-cyan-500/30 glow-text-subtle transition-all duration-300 hover:bg-cyan-400/90 hover:text-slate-900 hover:border-cyan-300 hover:shadow-[0_0_22px_rgba(34,211,238,0.7)]"
               >
                 <GraduationCap className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                 SRM University - CGPA 9.18
               </Badge>
               <Badge
                 variant="secondary"
-                className="text-sm sm:text-lg py-2 px-3 sm:px-4 bg-purple-500/20 text-purple-300 border-purple-500/30 glow-text-subtle"
+                className="text-sm sm:text-lg py-2 px-3 sm:px-4 bg-purple-500/20 text-purple-300 border-purple-500/30 glow-text-subtle transition-all duration-300 hover:bg-purple-400/90 hover:text-slate-900 hover:border-purple-300 hover:shadow-[0_0_22px_rgba(192,132,252,0.7)]"
               >
                 <MapPin className="w-3 h-3 sm:w-4 sm:h-4 mr-2" />
                 Chennai, India
@@ -144,6 +144,17 @@ export default function Portfolio() {
                 <a href="https://github.com/Adinair01" target="_blank" rel="noopener noreferrer">
                   <Github className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
                   GitHub
+                </a>
+              </Button>
+              <Button
+                asChild
+                variant="outline"
+                size="lg"
+                className="border-purple-500 text-purple-400 hover:bg-purple-500/10 bg-transparent glow-button-outline"
+              >
+                <a href="/AdityaNair_Resume.pdf" target="_blank" rel="noopener noreferrer">
+                  <FileText className="w-4 h-4 sm:w-5 sm:h-5 mr-2" />
+                  Resume
                 </a>
               </Button>
             </motion.div>

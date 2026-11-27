@@ -3,11 +3,30 @@
 import { motion } from "framer-motion"
 import { Card, CardContent } from "@/components/ui/card"
 import { Badge } from "@/components/ui/badge"
-import { Trophy, Award, Calendar, MapPin, ZoomIn } from "lucide-react"
+import { Trophy, Award, Calendar, MapPin, ZoomIn, Github } from "lucide-react"
 import { useState } from "react"
 import ImageZoomModal from "./image-zoom-modal"
 
 const achievements = [
+  {
+    title: "Top 10 Finalist - Samsung PRISM GenAI Hackathon 3.0",
+    organization: "Samsung",
+    description:
+      "Ranked in the top 10 across India at the Samsung PRISM GenAI Hackathon 3.0 with Teachable Voice Automation, an Android assistant that learns to operate any app by watching you do a task once.",
+    date: "30 October 2026",
+    type: "Hackathon",
+    location: "India",
+    badgeTitle: "SAMSUNG PRISM",
+    badgeSubtitle: "Top 10 Finalist, GenAI Hackathon 3.0",
+    link: "https://github.com/Adinair01/Teachable-Voice-Automation",
+    linkLabel: "View Project on GitHub",
+    icon: Trophy,
+    color: "from-blue-400 to-indigo-500",
+    bgColor: "bg-blue-500/20",
+    borderColor: "border-blue-500/30",
+    imageStyle: "square",
+    featured: true,
+  },
   {
     title: "PM Trophy MCM Scholarship",
     organization: "Government of India",
@@ -21,6 +40,8 @@ const achievements = [
     borderColor: "border-yellow-500/30",
     imageStyle: "square",
     featured: true,
+    badgeTitle: "PM TROPHY MCM",
+    badgeSubtitle: "Government Scholarship",
   },
   {
     title: "1st Prize - Agent's Fest Hackathon",
@@ -121,8 +142,8 @@ export default function AchievementsSection() {
                               <div className="inline-flex p-4 sm:p-6 rounded-xl bg-gradient-to-r from-yellow-400 to-orange-500 shadow-xl mb-4">
                                 <Trophy className="w-10 h-10 sm:w-12 sm:h-12 text-white" />
                               </div>
-                              <h3 className="text-lg sm:text-xl font-bold text-yellow-400 mb-1">PM TROPHY MCM</h3>
-                              <p className="text-sm text-yellow-300/80">Government Scholarship</p>
+                              <h3 className="text-lg sm:text-xl font-bold text-yellow-400 mb-1">{achievement.badgeTitle}</h3>
+                              <p className="text-sm text-yellow-300/80">{achievement.badgeSubtitle}</p>
                             </div>
                           </div>
                         </div>
@@ -154,6 +175,20 @@ export default function AchievementsSection() {
                           <span>{achievement.date}</span>
                         </div>
                       </div>
+
+                      {achievement.link && (
+                        <div className="flex justify-center mt-5">
+                          <a
+                            href={achievement.link}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="inline-flex items-center gap-2 rounded-lg border border-cyan-500/50 bg-cyan-500/10 px-4 py-2 text-sm font-medium text-cyan-300 hover:bg-cyan-500/20 hover:border-cyan-400 transition-colors"
+                          >
+                            <Github className="w-4 h-4" />
+                            {achievement.linkLabel}
+                          </a>
+                        </div>
+                      )}
                     </motion.div>
                   )}
 

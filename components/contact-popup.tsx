@@ -1,7 +1,7 @@
 "use client"
 
 import { motion, AnimatePresence } from "framer-motion"
-import { X, Linkedin, Mail } from "lucide-react"
+import { X, Linkedin } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { useEffect } from "react"
 
@@ -84,17 +84,6 @@ export default function ContactPopup({ isOpen, onClose }: ContactPopupProps) {
                   </a>
                 </Button>
 
-                <Button
-                  asChild
-                  variant="outline"
-                  className="w-full border-gray-600 text-gray-300 hover:bg-gray-800 bg-transparent hover:border-gray-500 shadow-lg hover:shadow-xl transition-all duration-300 h-12 sm:h-14 text-base sm:text-lg"
-                  size="lg"
-                >
-                  <a href="mailto:adityanair5002@gmail.com">
-                    <Mail className="w-5 h-5 mr-3" />
-                    Send Email
-                  </a>
-                </Button>
               </div>
 
               <div className="mt-6 text-center">

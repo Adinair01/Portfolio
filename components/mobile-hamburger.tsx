@@ -2,7 +2,7 @@
 
 import { useState } from "react"
 import { motion, AnimatePresence } from "framer-motion"
-import { Menu, X, Github, Linkedin, Mail, FileText, Instagram, Code, ChefHat } from "lucide-react"
+import { Menu, X, Github, Linkedin, Mail, FileText, Instagram, Code, ChefHat, Copy, Check } from "lucide-react"
 import { Button } from "@/components/ui/button"
 
 interface MobileHamburgerProps {
@@ -47,16 +47,9 @@ const socialLinks = [
     bgColor: "bg-red-700",
   },
   {
-    name: "Resume",
-    icon: FileText,
-    url: "https://drive.google.com/file/d/12tqq_hRq07w4no1SMmzQktVh82Ua6D0R/view?usp=sharing",
-    color: "hover:bg-green-600",
-    bgColor: "bg-green-700",
-  },
-  {
     name: "Instagram",
     icon: Instagram,
-    url: "https://www.instagram.com/adityaanairrr?igsh=MTJmbTlpd2YyZzJzcA==",
+    url: "https://www.instagram.com/fithustler01/",
     color: "hover:bg-pink-600",
     bgColor: "bg-pink-700",
   },
@@ -75,6 +68,7 @@ const navigationItems = [
 export default function MobileHamburger({ side, onToggle }: MobileHamburgerProps) {
   const [isOpen, setIsOpen] = useState(false)
   const [isEmailOpen, setIsEmailOpen] = useState(false)
+  const [copied, setCopied] = useState(false)
 
   const toggleMenu = () => {
     const newState = !isOpen
@@ -196,12 +190,28 @@ export default function MobileHamburger({ side, onToggle }: MobileHamburgerProps
 
       {isEmailOpen && (
         <div className="fixed inset-0 z-[80] flex items-center justify-center bg-black/60 backdrop-blur-sm md:hidden">
-          <div className="bg-gray-900 border border-cyan-500/60 rounded-2xl p-6 w-[90%] max-w-sm shadow-2xl">
-            <h3 className="text-xl font-semibold text-white mb-2">Email</h3>
-            <p className="text-gray-300 mb-4 break-all">adityanair5002@gmail.com</p>
-            <div className="flex justify-end">
+          <div className="bg-gray-900 border border-cyan-500/60 rounded-2xl p-6 w-[92%] max-w-md shadow-2xl">
+            <h3 className="text-xl font-semibold text-white mb-4">Email</h3>
+            <div className="mb-5 flex items-center justify-between gap-3 rounded-lg border border-cyan-500/40 bg-gray-800 px-4 py-3">
+              <p className="text-cyan-300 font-mono text-xs sm:text-sm whitespace-nowrap select-all">adityanair5002@gmail.com</p>
+              <button
+                type="button"
+                aria-label="Copy email"
+                onClick={() => {
+                  navigator.clipboard?.writeText("adityanair5002@gmail.com").catch(() => {})
+                  setCopied(true)
+                  setTimeout(() => setCopied(false), 1500)
+                }}
+                className="shrink-0 flex items-center gap-1 rounded-md border border-cyan-500/40 px-2 py-1 text-xs text-cyan-300 hover:bg-cyan-500/20 transition-colors"
+              >
+                {copied ? <Check className="w-4 h-4" /> : <Copy className="w-4 h-4" />}
+                {copied ? "Copied" : "Copy"}
+              </button>
+            </div>
+            <div className="flex justify-center">
               <Button
                 size="sm"
+                className="bg-gradient-to-r from-cyan-500 to-purple-500 hover:from-cyan-600 hover:to-purple-600 text-white font-semibold px-8 shadow-lg shadow-cyan-500/20"
                 onClick={() => {
                   if (typeof window !== "undefined" && navigator?.clipboard) {
                     navigator.clipboard.writeText("adityanair5002@gmail.com").catch(() => {})
